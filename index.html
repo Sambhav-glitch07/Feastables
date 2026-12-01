@@ -103,9 +103,21 @@ body.ready .chip{opacity:1;scale:1}
 .bar{grid-template-columns:1fr auto;gap:10px 12px;padding:0 5vw calc(16px + env(safe-area-inset-bottom,0px))}
 .bar .l{display:none}.bar .r{display:contents}
 .price{grid-area:1/1;justify-self:start;padding:7px 16px}.add{grid-area:1/2}.pager{grid-area:2/1;display:flex}#pg{display:inline}.qty{grid-area:2/2}}
+
+.fill{position:fixed;inset:0;z-index:-1;transition:opacity .8s}
+.f1{background:linear-gradient(#b94a2d,#ac3824)}
+.f2{background:linear-gradient(#ecd05f,#e5be52);opacity:0}
+body.van .f2{opacity:1}
+.fit{--y0:calc(50vh - 28.125vw);--y1:calc(50vh + 28.125vw)}
+.fit .v{inset:auto;left:0;top:50%;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:none;transform:translateY(-50%);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.fit body::after,.fit .chip,.fit .badge{display:none}
+.fit nav{top:max(0px,calc(var(--y0) - 220px));bottom:auto}
+.fit .tl,.fit .tr{top:max(76px,calc(var(--y0) - 138px))}
+.fit .bar{top:min(calc(var(--y1) + 14px),calc(100vh - 96px));bottom:auto}
 </style>
 </head>
 <body>
+<div class="fill f1"></div><div class="fill f2"></div>
 <video id="a" class="v" src="choc.mp4" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
 <video id="b" class="v" src="van.mp4" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
 <nav class="ui">
@@ -185,12 +197,14 @@ A.addEventListener('playing',()=>setTimeout(reveal,1500),{once:true});
 setTimeout(reveal,3500);
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(A.paused&&A.currentTime===0&&!fi)play(A)},{once:true,passive:true}));
 
+const fitFn=()=>document.documentElement.classList.toggle('fit',innerWidth>760&&innerWidth/innerHeight<1.7);
+fitFn();addEventListener('resize',()=>{fitFn();seg()});
 {const h=document.querySelector('.tl h1');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="wd"><i style="--i:${i}">${w}</i></span>`).join(' ');
 document.querySelectorAll('.pill,.arr,.add').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});el.addEventListener('pointerleave',()=>el.style.translate='')});
 let seen=0;try{seen=sessionStorage.getItem('dm')}catch(e){}
 const hideT=()=>{$('toast').classList.remove('show');try{sessionStorage.setItem('dm','1')}catch(e){}};
 $('tx').onclick=hideT;
-if((matchMedia('(pointer:coarse)').matches||innerWidth<900)&&!seen){setTimeout(()=>$('toast').classList.add('show'),4200);setTimeout(hideT,14000)}}
+if(innerWidth<900&&!seen){setTimeout(()=>$('toast').classList.add('show'),4200);setTimeout(hideT,14000)}}
 document.fonts&&document.fonts.ready.then(seg);
 </script>
 </body>
