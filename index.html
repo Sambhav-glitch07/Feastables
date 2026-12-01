@@ -114,6 +114,58 @@ body.van .f2{opacity:1}
 .fit nav{top:max(0px,calc(var(--y0) - 220px));bottom:auto}
 .fit .tl,.fit .tr{top:max(76px,calc(var(--y0) - 138px))}
 .fit .bar{top:min(calc(var(--y1) + 14px),calc(100vh - 96px));bottom:auto}
+
+/* ---- v4: gate, credit, contact, loader, polish ---- */
+.tl h1{font-size:clamp(28px,3vw,46px)}
+.tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 12px;font-size:10px;font-weight:600;letter-spacing:.14em;margin-bottom:14px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#ffd84a;box-shadow:0 0 0 0 #ffd84a;animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(255,216,74,0)}100%{box-shadow:0 0 0 0 rgba(255,216,74,0)}}
+.brand{display:flex;flex-direction:column;gap:3px}
+.cred{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85;transition:opacity .2s,letter-spacing .3s}
+.cred:hover{opacity:1;letter-spacing:.18em}
+.pill.gp{background:rgba(255,255,255,.16);color:var(--fg);border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(8px);box-shadow:none}
+.pill.gp:hover{background:#fff;color:var(--ink)}
+.pill:hover,.add:hover{box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.add:hover{box-shadow:0 0 0 4px rgba(255,216,74,.35),0 10px 26px rgba(0,0,0,.35)}
+.dots{display:inline-flex;gap:5px;align-items:center;margin-left:2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.4;transition:all .45s cubic-bezier(.3,1.4,.5,1)}
+.dots i.on{opacity:1;width:20px;border-radius:99px}
+.cta{left:4vw;bottom:92px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.88);color:var(--ink);backdrop-filter:blur(12px);border-radius:20px;padding:10px 12px 10px 10px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition-delay:4s;max-width:290px}
+.cta.gone{display:none}
+.cta .av{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#ff6a3d,#ffd84a);display:grid;place-items:center;font-family:'Lilita One',sans-serif;font-size:20px;flex:none}
+.cta b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:14px}
+.cta a{font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cta button{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.08);font-size:10px;flex:none}
+.fit .cta{bottom:auto;top:min(calc(var(--y1) + 88px),calc(100vh - 170px))}
+.load{position:fixed;inset:0;z-index:150;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(70% 80% at 50% 30%,#ff7a3d,#d63a22 60%,#a8201a);color:#fff6e2;transition:opacity .7s,visibility .7s}
+.load .lw{font-size:clamp(40px,7vw,84px);text-shadow:0 6px 0 rgba(0,0,0,.16)}
+.load .lb{width:min(60vw,260px);height:8px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
+.load .lb i{display:block;height:100%;width:0;background:#ffd84a;border-radius:9px;animation:lf 3.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes lf{to{width:96%}}
+body.loaded .load{opacity:0;visibility:hidden}
+.gate{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;overflow:hidden;background:#2a0e05;color:#fff6e2}
+.gated .gate{display:flex}
+.gated body{overflow:hidden}
+.gate .gb{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 25% 25%,rgba(255,106,61,.75),transparent 70%),radial-gradient(45% 40% at 80% 70%,rgba(255,216,74,.6),transparent 70%),radial-gradient(40% 40% at 50% 100%,rgba(184,48,30,.8),transparent 70%);animation:gb 9s ease-in-out infinite alternate}
+@keyframes gb{to{transform:translate(4%,-3%) scale(1.12) rotate(6deg)}}
+.gate .dr{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c98a5a,#5a2a12);opacity:.7;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh)}}
+.gc{position:relative;max-width:420px;width:100%;text-align:center;background:rgba(255,246,226,.1);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.28);border-radius:30px;padding:30px 24px 22px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.dev{margin:0 auto 20px;width:58px;height:96px;border:5px solid #ffd84a;border-radius:14px;position:relative;animation:morph 3.2s cubic-bezier(.6,0,.3,1) infinite alternate}
+.dev::after{content:"";position:absolute;left:50%;bottom:-17px;width:34px;height:7px;border-radius:5px;background:#ffd84a;translate:-50% 0;opacity:0;animation:stand 3.2s infinite alternate}
+@keyframes morph{0%,25%{width:58px;height:96px;margin-bottom:20px}75%,100%{width:128px;height:82px;margin-bottom:30px}}
+@keyframes stand{0%,60%{opacity:0}85%,100%{opacity:1}}
+.gk{font-size:10px;font-weight:600;letter-spacing:.2em;color:#ffd84a;margin:0 0 10px}
+.gc h2{font-size:clamp(27px,8vw,36px);line-height:1.05;margin:0 0 12px;font-weight:400}
+.gs{font-size:13px;line-height:1.55;opacity:.85;margin:0 0 18px}
+.steps{display:grid;gap:8px;text-align:left;margin-bottom:18px}
+.steps div{background:rgba(0,0,0,.28);border-radius:16px;padding:10px 14px;font-size:12px;line-height:1.45}
+.steps b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:13.5px;color:#ffd84a;margin-bottom:2px}
+.gbtn{width:100%;background:#ffd84a;color:#2a1208;border-radius:99px;padding:14px;font-family:'Lilita One',sans-serif;font-size:15px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.gcred{display:block;margin-top:16px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.gcred u{text-underline-offset:3px}
+@media(max-width:1100px){.cta{max-width:250px}}
+@media(max-width:1000px){.cta{display:none}}
 </style>
 </head>
 <body>
@@ -121,17 +173,17 @@ body.van .f2{opacity:1}
 <video id="a" class="v" src="choc.mp4" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
 <video id="b" class="v" src="van.mp4" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
 <nav class="ui">
- <a class="logo hl" data-go href="#">Feastables</a>
+ <div class="brand"><a class="logo hl" data-go href="#">Feastables</a><a class="cred" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Fully made by Sambhav ↗</a></div>
  <ul><li><a data-go href="#">Flavors</a></li><li><a data-go href="#">Bars</a></li><li><a data-go href="#">Protein milk</a></li><li><a data-go href="#">Find a store</a></li></ul>
- <div class="r"><a class="pill" data-go href="#">Shop</a><a class="pill bag" data-go href="#" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 8h14l-1.3 12H6.3zM9 8V6a3 3 0 016 0v2"/></svg></a></div>
+ <div class="r"><a class="pill gp" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Contact us</a><a class="pill" data-go href="#">Shop</a><a class="pill bag" data-go href="#" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 8h14l-1.3 12H6.3zM9 8V6a3 3 0 016 0v2"/></svg></a></div>
 </nav>
-<section class="ui tl"><h1 class="hl">Feast on protein.</h1><p class="sw" id="desc"></p></section>
+<section class="ui tl"><div class="tag">NEW · PROTEIN MILK</div><h1 class="hl">Feast on protein.</h1><p class="sw" id="desc"></p></section>
 <section class="ui tr"><small>BOTTLE SIZE</small><div class="seg" id="seg"><span class="knob"></span></div><p class="sw" id="sdesc"></p></section>
 <div class="ui bar">
  <div class="l"><a class="pill" data-go href="#">Shop now</a><a class="ghost" data-go href="#">Start a milk round →</a></div>
  <div class="price" id="price"><span>$0.00</span><small></small></div>
  <div class="r">
-  <div class="pager"><span class="sw" id="pg"></span><button class="arr" id="prev" aria-label="Previous flavor">←</button><button class="arr w" id="next" aria-label="Next flavor">→</button></div>
+  <div class="pager"><span class="sw" id="pg"></span><span class="dots" id="dots"><i></i><i></i></span><button class="arr" id="prev" aria-label="Previous flavor">←</button><button class="arr w" id="next" aria-label="Next flavor">→</button></div>
   <div class="qty"><button id="mi" aria-label="Less">−</button><span id="q">1</span><button id="pl" aria-label="More">+</button></div>
   <a class="add" data-go href="#">Add to crate</a>
  </div>
@@ -141,7 +193,9 @@ body.van .f2{opacity:1}
 <div class="chip" style="--k:-1.4;--d:1.8s;left:30vw;top:47vh"><b>✓</b><em><span class="t"></span></em></div>
 <div class="chip" style="--k:1.8;--d:2.1s;left:64vw;top:52vh"><b>●</b><em><span class="t"></span></em></div>
 <div class="wipe" id="wipe"><div class="wl w1"></div><div class="wl w2"></div><div class="wtxt"></div></div>
-<div class="toast" id="toast" role="status"><div class="ic">🖥</div><div><b>Switch to Desktop mode</b><span>For the best experience, open your browser menu and choose “Request desktop site”.</span></div><button id="tx" aria-label="Dismiss">✕</button></div>
+<aside class="ui cta" id="cta"><div class="av">S</div><div><b>Want a website like this?</b><a href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Contact Sambhav →</a></div><button id="cx" aria-label="Close">✕</button></aside>
+<div class="load" id="load"><div class="lw hl">Feastables</div><div class="lb"><i></i></div></div>
+<div class="gate" role="alertdialog" aria-labelledby="gt"><div class="gb"></div><i class="dr" style="left:8%;width:18px;height:18px;animation-duration:11s;animation-delay:-2s"></i><i class="dr" style="left:22%;width:10px;height:10px;animation-duration:8s;animation-delay:-5s"></i><i class="dr" style="left:37%;width:26px;height:26px;animation-duration:13s;animation-delay:-1s"></i><i class="dr" style="left:55%;width:12px;height:12px;animation-duration:9s;animation-delay:-7s"></i><i class="dr" style="left:68%;width:20px;height:20px;animation-duration:12s;animation-delay:-3s"></i><i class="dr" style="left:82%;width:14px;height:14px;animation-duration:10s;animation-delay:-6s"></i><i class="dr" style="left:92%;width:24px;height:24px;animation-duration:14s;animation-delay:-9s"></i><div class="gc"><div class="dev"></div><p class="gk">DESKTOP MODE REQUIRED</p><h2 class="hl" id="gt">Switch to Desktop Mode to unlock this website</h2><p class="gs">Feastables Protein Milk is a full-screen, cinematic experience. Switch your browser to Desktop Mode to unlock the best view.</p><div class="steps"><div><b>iPhone · Safari</b>Tap the “aA” button in the address bar, then choose “Request Desktop Website”.</div><div><b>Android · Chrome</b>Tap the ⋮ menu, then tick “Desktop site”.</div></div><button class="gbtn" onclick="location.reload()">I switched, reload</button><a class="gcred" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Fully made by <u>Sambhav</u> ↗</a></div></div>
 <div class="cur" id="cur"></div>
 <script>
 const URL_='https://feastables.com';
@@ -159,7 +213,7 @@ function price(){const to=S[si].p*q,from=shown,t0=performance.now();
  const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);$('price').firstElementChild.textContent=money(from+(to-from)*e);if(k<1)requestAnimationFrame(st);else shown=to};
  requestAnimationFrame(st);$('price').lastElementChild.textContent=`${q} × ${S[si].l.toUpperCase()} · ${F[fi].n.toUpperCase()}`}
 const C=[['Protein fortified','Fairtrade cocoa','Shelf-stable'],['Smooth vanilla','Whole milk','Shelf-stable']];
-function text(){const f=F[fi];$('desc').textContent=f.d;$('sdesc').textContent=f.s;$('pg').innerHTML=`0${fi+1}<em>/0${F.length}</em> &nbsp;${f.n}`;document.querySelectorAll('.chip .t').forEach((e,i)=>e.textContent=C[fi][i])}
+function text(){const f=F[fi];$('desc').textContent=f.d;$('sdesc').textContent=f.s;$('pg').innerHTML=`0${fi+1}<em>/0${F.length}</em> &nbsp;${f.n}`;document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===fi));document.querySelectorAll('.chip .t').forEach((e,i)=>e.textContent=C[fi][i])}
 function seg(){const k=$('seg').querySelector('.knob'),on=$('seg').children[si+1];k.style.left=on.offsetLeft+'px';k.style.width=on.offsetWidth+'px'}
 S.forEach((z,i)=>{const b=document.createElement('button');b.textContent=z.l;b.onclick=()=>{si=i;seg();price()};$('seg').appendChild(b)});
 function cover(to){fi=to;text();price();document.body.classList.toggle('van',!!to);
@@ -197,14 +251,15 @@ A.addEventListener('playing',()=>setTimeout(reveal,1500),{once:true});
 setTimeout(reveal,3500);
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(A.paused&&A.currentTime===0&&!fi)play(A)},{once:true,passive:true}));
 
+const gate=()=>{const on=innerWidth<900;document.documentElement.classList.toggle('gated',on);const v=fi?B:A;if(on){A.pause();B.pause()}else if(v.paused&&!v.ended&&!busy)play(v)};
+gate();addEventListener('resize',gate);
+$('cx').onclick=()=>$('cta').classList.add('gone');
+A.addEventListener('playing',()=>document.body.classList.add('loaded'),{once:true});setTimeout(()=>document.body.classList.add('loaded'),4500);
 const fitFn=()=>document.documentElement.classList.toggle('fit',innerWidth>760&&innerWidth/innerHeight<1.7);
 fitFn();addEventListener('resize',()=>{fitFn();seg()});
 {const h=document.querySelector('.tl h1');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="wd"><i style="--i:${i}">${w}</i></span>`).join(' ');
 document.querySelectorAll('.pill,.arr,.add').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});el.addEventListener('pointerleave',()=>el.style.translate='')});
-let seen=0;try{seen=sessionStorage.getItem('dm')}catch(e){}
-const hideT=()=>{$('toast').classList.remove('show');try{sessionStorage.setItem('dm','1')}catch(e){}};
-$('tx').onclick=hideT;
-if(innerWidth<900&&!seen){setTimeout(()=>$('toast').classList.add('show'),4200);setTimeout(hideT,14000)}}
+}
 document.fonts&&document.fonts.ready.then(seg);
 </script>
 </body>
