@@ -166,6 +166,59 @@ body.loaded .load{opacity:0;visibility:hidden}
 .gcred u{text-underline-offset:3px}
 @media(max-width:1100px){.cta{max-width:250px}}
 @media(max-width:1000px){.cta{display:none}}
+
+/* ---- v5: rotate screen, fullscreen, short-landscape layout ---- */
+.rotg{display:none!important;z-index:190}
+.needrot:not(.gated) .rotg{display:flex!important}
+.needrot body{overflow:hidden}
+.ph{margin:0 auto 22px;width:60px;height:104px;border:5px solid #ffd84a;border-radius:16px;position:relative;animation:rotp 2.8s cubic-bezier(.6,0,.3,1) infinite}
+.ph::before{content:"";position:absolute;left:50%;top:8px;width:16px;height:4px;border-radius:3px;background:#ffd84a;translate:-50% 0}
+@keyframes rotp{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+.fsb{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:17px}
+@media(max-height:520px){
+.tl h1{font-size:24px;margin-bottom:8px}.tl p,.tr p,.tag,.cred,.tr small,.price small{display:none}
+.tl,.tr{top:68px}.logo{font-size:24px}nav{padding-top:10px}.pill{padding:8px 16px;font-size:13px}.fsb,.bag{width:36px;height:36px}
+.bar{padding-bottom:10px}.price{padding:5px 16px}.price span{font-size:22px}.arr{width:34px;height:34px}.add{padding:10px 18px}.qty{padding:5px 12px}
+.badge{top:30vh;width:80px;height:80px}.load .lw{font-size:40px}.gc{padding:16px}.dev,.ph{transform:scale(.7);margin-bottom:0}.steps{display:none}}
+
+/* rotate screen scales with the (wide) desktop-mode viewport */
+.rotg .gc{max-width:none;width:90vw;padding:5vw 4.5vw 4vw;border-radius:5vw}
+.rotg .ph{width:11vw;height:19vw;border-width:.9vw;border-radius:2.8vw;margin-bottom:4vw}
+.rotg .ph::before{top:1.4vw;width:3vw;height:.7vw}
+.rotg .gk{font-size:2.2vw;margin-bottom:2vw}
+.rotg h2{font-size:7.4vw;margin-bottom:2.4vw}
+.rotg .gs{font-size:3vw;margin-bottom:3.4vw}
+.rotg .steps{gap:1.6vw;margin-bottom:3.4vw}.rotg .steps div{font-size:2.5vw;padding:2vw 2.8vw;border-radius:3vw}.rotg .steps b{font-size:2.8vw}
+.rotg .gbtn{font-size:3.2vw;padding:2.8vw;border-radius:99px}
+.rotg .gcred{font-size:2.2vw;margin-top:3.4vw}
+@media(min-aspect-ratio:1/1){.rotg .gc{max-width:420px;width:100%;padding:30px 24px 22px;border-radius:30px}.rotg .ph{width:60px;height:104px;border-width:5px;border-radius:16px}.rotg .gk{font-size:10px}.rotg h2{font-size:34px}.rotg .gs{font-size:13px}.rotg .steps div{font-size:12px}.rotg .steps b{font-size:13.5px}.rotg .gbtn{font-size:15px;padding:14px}.rotg .gcred{font-size:11px}}
+
+/* ---- v7: physics, icons, orientation sensor, no-zoom fits ---- */
+html,body{touch-action:none}
+.v{transition:none;transform:translate(calc(var(--px,0)*-10px + var(--dx,0px)),calc(var(--py,0)*-7px)) scale(1.05)}
+.fit .v{transform:translate(var(--dx,0px),-50%)}
+.fitw .v{inset:auto;top:0;left:50%;height:100%;width:auto;aspect-ratio:16/9;object-fit:contain;background:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+.pill,.arr,.add{transition:transform .25s}
+.pill:active,.arr:active,.add:active{transform:scale(.94)}
+.price{border:1px solid rgba(255,255,255,.75)}
+.tl p{max-width:34ch}
+.ghost{position:relative}.ghost:hover{text-decoration:none}
+.ghost::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,1,.3,1)}
+.ghost:hover::after{transform:scaleX(1)}
+.cred u,.cred{text-underline-offset:3px}
+.cur::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff}
+.chip b svg{width:12px;height:12px}
+.cta button svg{display:block;margin:auto}
+.toast button svg,.fsb svg,.arr svg{display:block}
+.rotg{display:flex!important;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.needrot:not(.gated) .rotg{opacity:1;visibility:visible}
+.sens{display:none;margin:0 0 3.4vw;font-size:3vw;line-height:1.4;color:#ffd84a;font-weight:600}
+.sensed .sens{display:block}
+.sensed .rotg .ph{animation-duration:1.4s}
+@media(min-aspect-ratio:1/1){.sens{font-size:12px;margin-bottom:14px}}
+
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.badge{top:47vh}
 </style>
 </head>
 <body>
@@ -173,29 +226,30 @@ body.loaded .load{opacity:0;visibility:hidden}
 <video id="a" class="v" src="choc.mp4" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
 <video id="b" class="v" src="van.mp4" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
 <nav class="ui">
- <div class="brand"><a class="logo hl" data-go href="#">Feastables</a><a class="cred" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Fully made by Sambhav ↗</a></div>
+ <div class="brand"><a class="logo hl" data-go href="#">Feastables</a><a class="cred" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Fully made by Sambhav</a></div>
  <ul><li><a data-go href="#">Flavors</a></li><li><a data-go href="#">Bars</a></li><li><a data-go href="#">Protein milk</a></li><li><a data-go href="#">Find a store</a></li></ul>
- <div class="r"><a class="pill gp" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Contact us</a><a class="pill" data-go href="#">Shop</a><a class="pill bag" data-go href="#" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 8h14l-1.3 12H6.3zM9 8V6a3 3 0 016 0v2"/></svg></a></div>
+ <div class="r"><button class="pill gp fsb" id="fs" aria-label="Toggle full screen" title="Full screen (F)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><a class="pill gp" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Contact us</a><a class="pill" data-go href="#">Shop</a><a class="pill bag" data-go href="#" aria-label="Cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 8h14l-1.3 12H6.3zM9 8V6a3 3 0 016 0v2"/></svg></a></div>
 </nav>
 <section class="ui tl"><div class="tag">NEW · PROTEIN MILK</div><h1 class="hl">Feast on protein.</h1><p class="sw" id="desc"></p></section>
 <section class="ui tr"><small>BOTTLE SIZE</small><div class="seg" id="seg"><span class="knob"></span></div><p class="sw" id="sdesc"></p></section>
 <div class="ui bar">
- <div class="l"><a class="pill" data-go href="#">Shop now</a><a class="ghost" data-go href="#">Start a milk round →</a></div>
+ <div class="l"><a class="pill" data-go href="#">Shop now</a><a class="ghost" data-go href="#">Start a milk round</a></div>
  <div class="price" id="price"><span>$0.00</span><small></small></div>
  <div class="r">
-  <div class="pager"><span class="sw" id="pg"></span><span class="dots" id="dots"><i></i><i></i></span><button class="arr" id="prev" aria-label="Previous flavor">←</button><button class="arr w" id="next" aria-label="Next flavor">→</button></div>
+  <div class="pager"><span class="sw" id="pg"></span><span class="dots" id="dots"><i></i><i></i></span><button class="arr" id="prev" aria-label="Previous flavor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arr w" id="next" aria-label="Next flavor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="qty"><button id="mi" aria-label="Less">−</button><span id="q">1</span><button id="pl" aria-label="More">+</button></div>
   <a class="add" data-go href="#">Add to crate</a>
  </div>
 </div>
-<div class="ui badge"><svg viewBox="0 0 120 120"><defs><path id="bp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58" fill="#ffd84a"/><text font-family="Lilita One" font-size="11" fill="#2a1208"><textPath href="#bp" textLength="268" lengthAdjust="spacing">FEASTABLES • PROTEIN MILK • </textPath></text></svg><b>⚡</b></div>
-<div class="chip" style="--k:1;--d:1.5s;left:60vw;top:30vh"><b>★</b><em><span class="t"></span></em></div>
-<div class="chip" style="--k:-1.4;--d:1.8s;left:30vw;top:47vh"><b>✓</b><em><span class="t"></span></em></div>
-<div class="chip" style="--k:1.8;--d:2.1s;left:64vw;top:52vh"><b>●</b><em><span class="t"></span></em></div>
+<div class="ui badge"><svg viewBox="0 0 120 120"><defs><path id="bp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58" fill="#ffd84a"/><text font-family="Lilita One" font-size="11" fill="#2a1208"><textPath href="#bp" textLength="268" lengthAdjust="spacing">FEASTABLES • PROTEIN MILK • </textPath></text></svg><b><svg width="30" height="30" viewBox="0 0 24 24" fill="#2a1208" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg></b></div>
+<div class="chip" style="--k:1;--d:1.5s;left:60vw;top:30vh"><b><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/></svg></b><em><span class="t"></span></em></div>
+<div class="chip" style="--k:-1.4;--d:1.8s;left:30vw;top:47vh"><b><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><em><span class="t"></span></em></div>
+<div class="chip" style="--k:1.8;--d:2.1s;left:64vw;top:52vh"><b><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4.5 6 7.2 6 10.5a6 6 0 01-12 0C6 10.2 9 7.5 12 3z"/></svg></b><em><span class="t"></span></em></div>
 <div class="wipe" id="wipe"><div class="wl w1"></div><div class="wl w2"></div><div class="wtxt"></div></div>
-<aside class="ui cta" id="cta"><div class="av">S</div><div><b>Want a website like this?</b><a href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Contact Sambhav →</a></div><button id="cx" aria-label="Close">✕</button></aside>
+<aside class="ui cta" id="cta"><div class="av">S</div><div><b>Want a website like this?</b><a href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Contact Sambhav</a></div><button id="cx" aria-label="Close"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></aside>
 <div class="load" id="load"><div class="lw hl">Feastables</div><div class="lb"><i></i></div></div>
-<div class="gate" role="alertdialog" aria-labelledby="gt"><div class="gb"></div><i class="dr" style="left:8%;width:18px;height:18px;animation-duration:11s;animation-delay:-2s"></i><i class="dr" style="left:22%;width:10px;height:10px;animation-duration:8s;animation-delay:-5s"></i><i class="dr" style="left:37%;width:26px;height:26px;animation-duration:13s;animation-delay:-1s"></i><i class="dr" style="left:55%;width:12px;height:12px;animation-duration:9s;animation-delay:-7s"></i><i class="dr" style="left:68%;width:20px;height:20px;animation-duration:12s;animation-delay:-3s"></i><i class="dr" style="left:82%;width:14px;height:14px;animation-duration:10s;animation-delay:-6s"></i><i class="dr" style="left:92%;width:24px;height:24px;animation-duration:14s;animation-delay:-9s"></i><div class="gc"><div class="dev"></div><p class="gk">DESKTOP MODE REQUIRED</p><h2 class="hl" id="gt">Switch to Desktop Mode to unlock this website</h2><p class="gs">Feastables Protein Milk is a full-screen, cinematic experience. Switch your browser to Desktop Mode to unlock the best view.</p><div class="steps"><div><b>iPhone · Safari</b>Tap the “aA” button in the address bar, then choose “Request Desktop Website”.</div><div><b>Android · Chrome</b>Tap the ⋮ menu, then tick “Desktop site”.</div></div><button class="gbtn" onclick="location.reload()">I switched, reload</button><a class="gcred" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Fully made by <u>Sambhav</u> ↗</a></div></div>
+<div class="gate" role="alertdialog" aria-labelledby="gt"><div class="gb"></div><i class="dr" style="left:8%;width:18px;height:18px;animation-duration:11s;animation-delay:-2s"></i><i class="dr" style="left:22%;width:10px;height:10px;animation-duration:8s;animation-delay:-5s"></i><i class="dr" style="left:37%;width:26px;height:26px;animation-duration:13s;animation-delay:-1s"></i><i class="dr" style="left:55%;width:12px;height:12px;animation-duration:9s;animation-delay:-7s"></i><i class="dr" style="left:68%;width:20px;height:20px;animation-duration:12s;animation-delay:-3s"></i><i class="dr" style="left:82%;width:14px;height:14px;animation-duration:10s;animation-delay:-6s"></i><i class="dr" style="left:92%;width:24px;height:24px;animation-duration:14s;animation-delay:-9s"></i><div class="gc"><div class="dev"></div><p class="gk">DESKTOP MODE REQUIRED</p><h2 class="hl" id="gt">Switch to Desktop Mode to unlock this website</h2><p class="gs">Feastables Protein Milk is a full-screen, cinematic experience. Switch your browser to Desktop Mode to unlock the best view.</p><div class="steps"><div><b>iPhone · Safari</b>Tap the “aA” button in the address bar, then choose “Request Desktop Website”.</div><div><b>Android · Chrome</b>Tap the three-dot menu, then tick “Desktop site”.</div></div><button class="gbtn" onclick="location.reload()">I switched, reload</button><a class="gcred" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Fully made by <u>Sambhav</u></a></div></div>
+<div class="gate rotg" role="alertdialog" aria-labelledby="rt"><div class="gb"></div><i class="dr" style="left:10%;width:16px;height:16px;animation-duration:11s;animation-delay:-2s"></i><i class="dr" style="left:30%;width:24px;height:24px;animation-duration:13s;animation-delay:-5s"></i><i class="dr" style="left:52%;width:12px;height:12px;animation-duration:9s;animation-delay:-1s"></i><i class="dr" style="left:70%;width:20px;height:20px;animation-duration:12s;animation-delay:-7s"></i><i class="dr" style="left:90%;width:14px;height:14px;animation-duration:10s;animation-delay:-3s"></i><div class="gc"><div class="ph"></div><p class="gk">FOR A BETTER EXPERIENCE</p><h2 class="hl" id="rt">Please rotate your phone</h2><p class="gs">For a better experience, turn your phone sideways. The full website appears the moment we sense it.</p><p class="sens" id="sens">Sensor check: your phone is sideways, but screen rotation is locked. Turn on Auto-rotate to continue.</p><div class="steps"><div><b>Not rotating? Check your sensor setting</b>Turn on Auto-rotate: swipe down for Quick Settings on Android, or switch off Portrait Orientation Lock in Control Center on iPhone.</div></div><button class="gbtn" id="rfs">Rotate &amp; go full screen</button><a class="gcred" href="https://sambhav-glitch07.github.io/SambhavPortfolio/" target="_blank" rel="noopener">Fully made by <u>Sambhav</u></a></div></div>
 <div class="cur" id="cur"></div>
 <script>
 const URL_='https://feastables.com';
@@ -209,9 +263,7 @@ const go=()=>window.open(URL_,'_blank','noopener');
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go()}));
 const play=v=>{const p=v.play();p&&p.catch(()=>{})};
 const money=n=>'$'+n.toFixed(2);
-function price(){const to=S[si].p*q,from=shown,t0=performance.now();
- const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);$('price').firstElementChild.textContent=money(from+(to-from)*e);if(k<1)requestAnimationFrame(st);else shown=to};
- requestAnimationFrame(st);$('price').lastElementChild.textContent=`${q} × ${S[si].l.toUpperCase()} · ${F[fi].n.toUpperCase()}`}
+function price(){prS.t=S[si].p*q;$('price').lastElementChild.textContent=`${q} × ${S[si].l.toUpperCase()} · ${F[fi].n.toUpperCase()}`}
 const C=[['Protein fortified','Fairtrade cocoa','Shelf-stable'],['Smooth vanilla','Whole milk','Shelf-stable']];
 function text(){const f=F[fi];$('desc').textContent=f.d;$('sdesc').textContent=f.s;$('pg').innerHTML=`0${fi+1}<em>/0${F.length}</em> &nbsp;${f.n}`;document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===fi));document.querySelectorAll('.chip .t').forEach((e,i)=>e.textContent=C[fi][i])}
 function seg(){const k=$('seg').querySelector('.knob'),on=$('seg').children[si+1];k.style.left=on.offsetLeft+'px';k.style.width=on.offsetWidth+'px'}
@@ -219,9 +271,6 @@ S.forEach((z,i)=>{const b=document.createElement('button');b.textContent=z.l;b.o
 function cover(to){fi=to;text();price();document.body.classList.toggle('van',!!to);
  if(to){B.currentTime=0;B.style.opacity=1;B.style.zIndex=2;play(B);B.addEventListener('playing',()=>setTimeout(()=>{A.style.opacity=0;A.pause();A.currentTime=0},150),{once:true})}
  else{A.pause();A.currentTime=0;A.style.opacity=1;A.style.zIndex=3;play(A);setTimeout(()=>{A.style.zIndex=1;B.pause();B.style.opacity=0;B.style.zIndex=0;B.currentTime=.001},300)}}
-function burst(x,y,c){for(let i=0;i<20;i++){const d=document.createElement('i'),z=6+Math.random()*12,a=Math.random()*6.28,r=90+Math.random()*240;
- d.style.cssText=`position:fixed;z-index:61;left:${x}px;top:${y}px;width:${z}px;height:${z}px;border-radius:50%;background:${c};pointer-events:none`;document.body.appendChild(d);
- d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r}px)) scale(.2)`,opacity:0}],{duration:700+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>d.remove()}}
 function swap(e){if(busy)return;busy=1;
  const to=fi^1,W=innerWidth,H=innerHeight,t=e&&e.currentTarget&&e.currentTarget.getBoundingClientRect?e.currentTarget.getBoundingClientRect():null,
  x=t?t.left+t.width/2:W/2,y=t?t.top+t.height/2:H-40,R=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+60,cx=W/2,cy=H*.62,
@@ -240,25 +289,69 @@ $('next').onclick=$('prev').onclick=swap;
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')swap()});
 $('pl').onclick=()=>{q=Math.min(99,q+1);$('q').textContent=q;price()};
 $('mi').onclick=()=>{q=Math.max(1,q-1);$('q').textContent=q;price()};
-let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;$('cur').classList.add('on');const r=document.documentElement.style;r.setProperty('--px',(e.clientX/innerWidth*2-1).toFixed(3));r.setProperty('--py',(e.clientY/innerHeight*2-1).toFixed(3))});
-(function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;$('cur').style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+class Sp{constructor(k=180,d=22,x=0){this.k=k;this.d=d;this.x=x;this.v=0;this.t=x}step(dt){const a=-this.k*(this.x-this.t)-this.d*this.v;this.v+=a*dt;this.x+=this.v*dt;return this.x}}
+const cX=new Sp(260,24,innerWidth/2),cY=new Sp(260,24,innerHeight/2),pX=new Sp(55,10),pY=new Sp(55,10),dX=new Sp(230,20),prS=new Sp(170,16),mags=[],P=[],RS=document.documentElement.style,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let ptrX=0,ptrY=0,tiltOn=0,tiltX=0,lastPs='',lastT=performance.now(),vx_=0,vy_=0,vd_=0;
+const setVar=(n,v,old)=>{if(Math.abs(v-old)>.0004){RS.setProperty(n,v.toFixed(3));return v}return old};
+function burst(x,y,c){for(let i=0;i<28;i++){const r=4+Math.random()*9,a=Math.random()*6.283,sp=300+Math.random()*820,d=document.createElement('i');
+ d.style.cssText=`position:fixed;z-index:61;left:0;top:0;width:${r*2}px;height:${r*2}px;margin:${-r}px 0 0 ${-r}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),${c} 58%);pointer-events:none;will-change:transform`;
+ document.body.appendChild(d);P.push({d,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-260,r,l:0})}}
+(function loop(now){const dt=Math.min(.033,(now-lastT)/1000||.016);lastT=now;
+ $('cur').style.transform=`translate(${cX.step(dt)}px,${cY.step(dt)}px)`;
+ pX.t=tiltOn?tiltX:ptrX;pY.t=tiltOn?0:ptrY;
+ vx_=setVar('--px',pX.step(dt),vx_);vy_=setVar('--py',pY.step(dt),vy_);
+ const dxv=dX.step(dt);if(Math.abs(dxv-vd_)>.05){RS.setProperty('--dx',dxv.toFixed(1)+'px');vd_=dxv}
+ for(const m of mags){const a=m.x.step(dt),b=m.y.step(dt);if(Math.abs(a)+Math.abs(b)>.02||Math.abs(m.x.v)+Math.abs(m.y.v)>.5)m.el.style.translate=`${a.toFixed(2)}px ${b.toFixed(2)}px`;else if(m.el.style.translate)m.el.style.translate=''}
+ const ps=money(Math.max(0,prS.step(dt)));if(ps!==lastPs){$('price').firstElementChild.textContent=ps;lastPs=ps}
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=2300*dt;p.vx*=1-1.1*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l+=dt;
+  const fl=innerHeight-p.r;if(p.y>fl){p.y=fl;p.vy*=-.42;p.vx*=.8}
+  if(p.x<p.r||p.x>innerWidth-p.r){p.vx*=-.6;p.x=clamp(p.x,p.r,innerWidth-p.r)}
+  const k=Math.min(.35,Math.abs(p.vy)/3800);p.d.style.transform=`translate(${p.x}px,${p.y}px) scale(${1-k},${1+k})`;p.d.style.opacity=p.l>1.7?Math.max(0,(2.3-p.l)/.6):1;
+  if(p.l>2.3){p.d.remove();P.splice(i,1)}}
+ requestAnimationFrame(loop)})(performance.now());
+addEventListener('pointermove',e=>{cX.t=e.clientX;cY.t=e.clientY;$('cur').classList.add('on');ptrX=e.clientX/innerWidth*2-1;ptrY=e.clientY/innerHeight*2-1});
+/* drag the scene with rubber-band physics, fling to switch flavor */
+let dr=null;const lockd=()=>de.matches('.gated,.needrot');
+addEventListener('pointerdown',e=>{if(busy||lockd()||e.target.closest('button,a,.seg,.qty,.cta,.gate'))return;dr={x:e.clientX,lx:e.clientX,ly:e.clientY,lt:performance.now(),v:0}});
+addEventListener('pointermove',e=>{if(!dr)return;const n=performance.now();dr.v=(e.clientX-dr.lx)/Math.max(1,n-dr.lt)*1000;dr.lx=e.clientX;dr.ly=e.clientY;dr.lt=n;dX.t=(e.clientX-dr.x)*.3});
+const dend=f=>{if(!dr)return;const dx=dr.lx-dr.x,fire=f&&(Math.abs(dx)>110||(Math.abs(dr.v)>900&&Math.abs(dx)>40)),px=dr.lx,py=dr.ly;dr=null;dX.t=0;if(fire)swap({currentTarget:{getBoundingClientRect:()=>({left:px,top:py,width:0,height:0})}})};
+addEventListener('pointerup',()=>dend(1));addEventListener('pointercancel',()=>dend(0));
+
 document.addEventListener('pointerover',e=>$('cur').classList.toggle('h',!!e.target.closest('button,a')));
 addEventListener('resize',seg);
 B.currentTime=.001;text();price();
 const reveal=()=>{seg();document.body.classList.add('ready')};
 A.addEventListener('playing',()=>setTimeout(reveal,1500),{once:true});
 setTimeout(reveal,3500);
-['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(A.paused&&A.currentTime===0&&!fi)play(A)},{once:true,passive:true}));
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(A.paused&&A.currentTime===0&&!fi&&!de.matches('.gated,.needrot'))play(A)},{once:true,passive:true}));
 
-const gate=()=>{const on=innerWidth<900;document.documentElement.classList.toggle('gated',on);const v=fi?B:A;if(on){A.pause();B.pause()}else if(v.paused&&!v.ended&&!busy)play(v)};
-gate();addEventListener('resize',gate);
+const touch=matchMedia('(pointer:coarse)').matches,de=document.documentElement,fsOK=!!(de.requestFullscreen||de.webkitRequestFullscreen),inFS=()=>document.fullscreenElement||document.webkitFullscreenElement;
+async function goFS(){try{if(!inFS()){const f=de.requestFullscreen||de.webkitRequestFullscreen;f&&await f.call(de)}}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}}
+function togFS(){if(inFS()){const x=document.exitFullscreen||document.webkitExitFullscreen;x&&x.call(document)}else goFS()}
+if(!fsOK)$('fs').style.display='none';
+$('fs').onclick=togFS;$('rfs').onclick=()=>{goFS();motion()};
+addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')togFS()});
+let fsTries=0;if(touch&&fsOK)addEventListener('click',()=>{if(!inFS()&&fsTries++<2)goFS()});
+const gate=()=>{const on=innerWidth<900,r=touch&&innerHeight>innerWidth&&!on,h=de.classList;h.toggle('gated',on);h.toggle('needrot',r);const v=fi?B:A;if(on||r){A.pause();B.pause()}else if(v.paused&&!v.ended&&!busy)play(v)};
+gate();addEventListener('resize',gate);addEventListener('orientationchange',()=>setTimeout(gate,250));
 $('cx').onclick=()=>$('cta').classList.add('gone');
 A.addEventListener('playing',()=>document.body.classList.add('loaded'),{once:true});setTimeout(()=>document.body.classList.add('loaded'),4500);
-const fitFn=()=>document.documentElement.classList.toggle('fit',innerWidth>760&&innerWidth/innerHeight<1.7);
+let tOn=0;
+function tiltH(e){if(e.gamma==null)return;const ang=(screen.orientation&&screen.orientation.angle)||0;
+ tiltOn=1;tiltX=ang===90?clamp(e.beta/30,-1,1):ang===270?clamp(-e.beta/30,-1,1):clamp(e.gamma/30,-1,1);
+ de.classList.toggle('sensed',de.classList.contains('needrot')&&Math.abs(e.gamma)>55)}
+async function motion(){if(tOn||typeof DeviceOrientationEvent==='undefined')return;
+ try{if(DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+ tOn=1;addEventListener('deviceorientation',tiltH)}
+if(touch){if(typeof DeviceOrientationEvent!=='undefined'&&!DeviceOrientationEvent.requestPermission)motion();
+ addEventListener('click',motion);addEventListener('touchend',motion)}
+const ors=()=>setTimeout(gate,150);
+if(screen.orientation)screen.orientation.addEventListener('change',ors);
+matchMedia('(orientation:landscape)').addEventListener('change',ors);
+const fitFn=()=>{const ar=innerWidth/innerHeight,c=document.documentElement.classList;c.toggle('fit',innerWidth>760&&ar<1.7);c.toggle('fitw',innerWidth>760&&ar>1.85)};
 fitFn();addEventListener('resize',()=>{fitFn();seg()});
 {const h=document.querySelector('.tl h1');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="wd"><i style="--i:${i}">${w}</i></span>`).join(' ');
-document.querySelectorAll('.pill,.arr,.add').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});el.addEventListener('pointerleave',()=>el.style.translate='')});
+document.querySelectorAll('.pill,.arr,.add').forEach(el=>{const m={el,x:new Sp(300,17),y:new Sp(300,17)};mags.push(m);el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();m.x.t=(e.clientX-r.left-r.width/2)*.28;m.y.t=(e.clientY-r.top-r.height/2)*.38});el.addEventListener('pointerleave',()=>{m.x.t=0;m.y.t=0})});
 }
 document.fonts&&document.fonts.ready.then(seg);
 </script>
